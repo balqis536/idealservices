@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Contact Us | IDEAL House Cleaning Services </title>
+	<link rel="stylesheet" href="style.css">
+	<link rel="icon" type="image/gif" href="icon.gif">
+
+<style>
+
+        /* CONTACT BANNER */
+        .contact-banner {
+            background-image: url("contact.jpg");
+        }
+
+        /* CONTACT INTRODUCTION */
+        .contact-intro {
+            text-align: center;
+            padding: 60px 8% 35px;
+        }
+
+        .contact-intro p {
+            max-width: 700px;
+            margin: 15px auto;
+            color: #666;
+        }
+
+        /* CONTACT INFORMATION */
+        .contact-section {
+            padding: 40px 8% 75px;
+            background: #f8faf7;
+        }
+	.contact-container {
+    max-width: 1100px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 25px;
+}
+
+/* Each contact card */
+.contact-card {
+    grid-column: span 2;
+}
+
+/* Centre the last two cards */
+.contact-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.contact-card:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+        .contact-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .contact-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .contact-card h3 {
+            color: #315d43;
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-card a {
+            color: #315d43;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* OPERATING HOURS */
+        .hours-section {
+            padding: 65px 8%;
+            background: white;
+        }
+
+        .hours-container {
+            max-width: 750px;
+            margin: 35px auto 0;
+            background: #f8faf7;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 5px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .hours-row span:first-child {
+            font-weight: bold;
+            color: #315d43;
+        }
+
+        .hours-row span:last-child {
+            color: #666;
+            text-align: right;
+        }
+
+        /* BOOKING SECTION */
+        .booking-section {
+            padding: 75px 8%;
+            background: #eaf1eb;
+            text-align: center;
+        }
+
+        .booking-section h2 {
+            color: #315d43;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .booking-section p {
+            color: #666;
+            max-width: 650px;
+            margin: 0 auto 25px;
+        }
+
+        .booking-button {
+            display: inline-block;
+            background: #315d43;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s ease;
+        }
+
+        .booking-button:hover {
+            background: #244832;
+            transform: translateY(-3px);
+        }
+
+        /* BOOKING CONFIRMATION POPUP */
+        .booking-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .booking-overlay.show {
+            display: flex;
+        }
+
+        .booking-popup {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            animation: popupAppear 0.3s ease;
+        }
+
+        @keyframes popupAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .popup-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .booking-popup h3 {
+            color: #315d43;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .booking-popup p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .popup-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .yes-button,
+        .no-button {
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .yes-button {
+            background: #315d43;
+            color: white;
+        }
+
+        .yes-button:hover {
+            background: #244832;
+        }
+
+        .no-button {
+            background: #e8e8e8;
+            color: #444;
+        }
+
+        .no-button:hover {
+            background: #d8d8d8;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 12px;
+            right: 17px;
+            border: none;
+            background: none;
+            font-size: 25px;
+            color: #777;
+            cursor: pointer;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 850px) {
+            .contact-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hours-row {
+                font-size: 13px;
+            }
+
+            .booking-popup {
+                padding: 35px 20px;
+            }
+
+            .booking-section h2 {
+                font-size: 24px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+	<div class="logo">
+    <a href="contacts.html">
+        <img src="logo.png"
+             alt="IDEAL House Cleaning Services">
+    </a>
+</div>
+
+
+<nav>
+<ul>
+	<li><a href="index.html">Home</a></li>
+	<li><a href="background.html">About Us</a></li>
+	<li><a href="services.html">Services</a></li>
+	<li><a href="showcase.html">Showcase</a></li>
+	<li><a href="contact.html" class="active">Contact Us</a></li>
+	<li><a href="feedback.html">Feedback</a></li>
+</ul>
+</nav>
+<!-- DATE AND TIME -->
+<div class="datetime">
+
+    <div id="currentDate"></div>
+
+    <div id="currentTime"></div>
+
+</div>
+</header>
+
+<section class="inner-banner contact-banner">
+
+	<div class="inner-banner-content">
+	<h1>Get in Touch With Us</h1>
+	<p>We are here to help make your home cleaner, fresher and more comfortable.</p>
+        </div>
+</section>
+
+<section class="contact-intro">
+
+	<h2 class="section-title">Contact IDEAL</h2>
+	<p>Have questions about our cleaning packages or need assistance choosing the right service?
+	Get in touch with us through any of the contact channels below.</p>
+</section>
+
+<section class="contact-section">
+
+<div class="section-title">
+	<h2>We'd Love to Hear From You</h2>
+	<p>Reach out to us through the following channels.</p>
+</div>
+
+<div class="contact-container">
+
+	<!-- PHONE -->
+<div class="contact-card">
+<div class="contact-icon">📞</div>
+	<h3>Phone Number</h3>
+	<p> <a href="tel:+603134556789"> +60 31-3455 6789</a></p>
+	<p>Call us for enquiries and assistance.</p>
+</div>
+
+	<!-- INSTAGRAM -->
+<div class="contact-card">
+<div class="contact-icon">📷</div>
+	<h3>Instagram</h3>
+	<p> <a href="https://www.instagram.com/accounts/login/?hl=en"target="_blank"rel="noopener noreferrer"> @IDEAL.hcleaning</a></p>
+	<p>Follow us for updates and cleaning highlights.</p>
+</div>
+
+	<!-- EMAIL -->
+<div class="contact-card">
+<div class="contact-icon">✉️</div>
+	<h3>Email Address</h3>
+	<p> <a href="mailto:https://mail.google.com/mail/u/1/#inbox"> IDEAL.hcleaning@gmail.com</a></p>
+	<p>Send us your questions and enquiries.</p>
+</div>
+
+	<!-- LOCATION -->
+<div class="contact-card">
+<div class="contact-icon">📍</div>
+	<h3>Service Location</h3>
+	<p> Desa Ilmu, Kota Samarahan, Sarawak</p>
+	<p>Serving residential properties in our service areas.</p>
+</div>
+
+	<!-- OPERATING HOURS -->
+<div class="contact-card">
+<div class="contact-icon">🕒</div>
+
+	<h3>Operating Hours</h3>
+	<p>
+	Monday – Sunday<br>
+	8:00 AM – 5:00 PM</p>
+	<p>Closed on weekends and public holidays.</p>
+</div>
+</section>
+
+<!-- OPERATING HOURS -->
+<section class="hours-section">
+<div class="section-title">
+	<h2>When Can You Reach Us?</h2>
+	<p>Our customer enquiry operating hours.</p>
+</div>
+
+<div class="hours-container">
+
+<div class="hours-row">
+	<span>Monday – Saturday</span>
+	<span>8:00 AM – 5:00 PM</span>
+</div>
+
+<div class="hours-row">
+	<span>Sunday</span>
+	<span>Closed</span>
+</div>
+
+<div class="hours-row">
+	<span>Public Holidays</span>
+	<span>Closed</span>
+</div></div>
+</section>
+
+<!-- BOOK AN APPOINTMENT -->
+<section class="booking-section">
+	<h2>Ready for a Cleaner Home?</h2>
+	<p> Let IDEAL House Cleaning Services take care of your home. Contact us today to discuss your cleaning needs and appointment availability.</p>
+
+	<button class="booking-button" onclick="openBookingPopup()">
+	Book an Appointment
+</button>
+</section>
+
+
+<!-- BOOKING CONFIRMATION POPUP -->
+<div class="booking-overlay" id="bookingOverlay">
+<div class="booking-popup">
+
+<button class="popup-close"
+	onclick="closeBookingPopup()"
+	aria-label="Close popup"> &times;
+</button>
+
+<div class="popup-icon">🏡</div>
+	<h3>Ready to Book?</h3>
+	<p>Are you ready to book our cleaning services?
+	Click YES to continue to our Instagram account and get in touch with IDEAL.</p>
+
+<div class="popup-buttons">
+
+	<a href="https://www.instagram.com/accounts/login/?hl=en"target="_blank"rel="noopener noreferrer"class="yes-button"> YES</a>
+
+<button class="no-button"
+	onclick="closeBookingPopup()">
+	NOT YET
+</button>
+</div></div></div>
+
+<!-- BACKGROUND MUSIC PLAYER -->
+
+<div class="music-player">
+<audio id="backgroundMusic" loop>
+	<source src="ideal.mp3"
+		type="audio/mpeg">
+	</audio>
+<button id="musicToggle"
+	class="music-button"
+	onclick="toggleMusic()">
+<span id="musicIcon">▶</span>
+<span id="musicText">Play Music</span>
+</button></div>
+
+<!--Footer-->
+<footer>
+	<h2> IDEAL HOUSE CLEANING SERVICES</h2>
+	<p> A Cleaner Home, An Ideal House, A Happier Life.</p>
+
+	<div class="footer-links">
+		<a href="index.html">Home</a>
+		<a href="background.html">About Us</a>
+		<a href="services.html">Services</a>
+		<a href="showcase.html">Showcase</a>
+		<a href="feedback.html">Feedback</a>
+	</div>
+
+	<p class="copyright">
+	© 2026 Designed by Nur Balqis. All rights reserved.</p>
+	<p> The website is developed to fulfill the requirement of IMD138.</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+    <script>
+
+        // Open the booking confirmation popup
+        function openBookingPopup() {
+
+            document.getElementById("bookingOverlay")
+                .classList.add("show");
+
+        }
+
+
+        // Close the booking confirmation popup
+        function closeBookingPopup() {
+
+            document.getElementById("bookingOverlay")
+                .classList.remove("show");
+
+        }
+
+
+        // Close popup when clicking outside the message
+        document.getElementById("bookingOverlay")
+            .addEventListener("click", function(event) {
+
+                if (event.target === this) {
+                    closeBookingPopup();
+                }
+
+            });
+
+
+        // Close popup using the Escape key
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+                closeBookingPopup();
+            }
+
+        });
+
+    </script>
+
+// BACKGROUND MUSIC FUNCTION
+<script>
+const backgroundMusic =
+    document.getElementById("backgroundMusic");
+
+const musicToggle =
+    document.getElementById("musicToggle");
+
+const musicIcon =
+    document.getElementById("musicIcon");
+
+const musicText =
+    document.getElementById("musicText");
+
+
+async function toggleMusic() {
+
+    if (backgroundMusic.paused) {
+
+        try {
+
+            await backgroundMusic.play();
+
+            musicIcon.textContent = "Ⅱ";
+            musicText.textContent = "Pause Music";
+
+            musicToggle.setAttribute("aria-pressed", "true");
+
+        } catch (error) {
+
+            musicText.textContent = "Try Again";
+
+        }
+
+    } else {
+
+        backgroundMusic.pause();
+
+        musicIcon.textContent = "▶";
+        musicText.textContent = "Play Music";
+
+        musicToggle.setAttribute("aria-pressed", "false");
+    }
+} </script>
+
+<script>
+// LIVE DATE AND TIME
+
+function updateDateTime() {
+
+    const now = new Date();
+
+    const date = now.toLocaleDateString("en-MY", {
+        timeZone: "Asia/Kuching",
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+
+    const time = now.toLocaleTimeString("en-MY", {
+        timeZone: "Asia/Kuching",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+    });
+
+    document.getElementById("currentDate").textContent = date;
+
+    document.getElementById("currentTime").textContent = time;
+}
+
+updateDateTime();
+
+setInterval(updateDateTime, 1000);
+</script>
+
+</body>
+</html>
